@@ -1,0 +1,143 @@
+Question 1: What are components in React? Explain the difference between functional components and class components.
+Answer:
+In React, components are reusable, independent pieces of code that represent parts of the user interface (UI). Each component can have its own structure, logic, and styling, and they can be combined to build complex UIs.
+
+Types of Components:
+
+Functional Components:
+Defined as JavaScript functions.
+Return JSX (UI elements).
+Use React Hooks (like useState, useEffect) to manage state and lifecycle.
+Easier to write and read.
+
+Example:
+function Hello() {
+  return <h1>Hello World!</h1>;
+}
+
+
+Class Components:
+Defined as ES6 classes that extend React.Component.
+Must have a render() method that returns JSX.
+Use this.state for state management and this.props for props.
+Have lifecycle methods like componentDidMount(), componentDidUpdate().
+
+Example:
+class Hello extends React.Component {
+  render() {
+    return <h1>Hello World!</h1>;
+  }
+}
+
+
+Difference:
+| Feature           | Functional Component | Class Component           |
+| ----------------- | -------------------- | ------------------------- |
+| Definition        | JavaScript function  | ES6 class                 |
+| State             | Uses Hooks           | Uses `this.state`         |
+| Lifecycle Methods | Via Hooks            | Built-in methods          |
+| Simplicity        | Simpler and modern   | More complex, older style |
+| Performance       | Faster, lightweight  | Slightly slower           |
+
+
+
+Question 2: How do you pass data to a component using props?
+Answer:
+In React, props (short for properties) are used to pass data from a parent component to a child component.
+
+Example:
+function Welcome(props) {
+  return <h1>Hello, {props.name}</h1>;
+}
+
+
+<Welcome name="Rang" />
+Here, name="Rang" is a prop being passed from the parent to the child component, and the child accesses it using props.name.
+
+Question 3: What is the role of render() in class components?
+Answer:
+In a class component, the render() method is mandatory and is used to describe what should be displayed on the screen.
+It returns JSX (React elements).
+It is automatically called whenever the component’s state or props change.
+
+Example:
+class Welcome extends React.Component {
+  render() {
+    return <h1>Welcome to React!</h1>;
+  }
+}
+
+
+
+
+
+Props And State
+
+
+Question 1: What are props in React.js? How are props different from state?
+Answer:
+Props (short for properties) are used to pass data from a parent component to a child component in React.
+Props are read-only, meaning a child component cannot modify the props it receives.
+Example:
+function Welcome(props) {
+  return <h2>Hello, {props.name}!</h2>;
+}
+
+Here, name is a prop passed from a parent component.
+
+Difference between Props and State:
+| Feature    | Props                            | State                            |
+| ---------- | -------------------------------- | -------------------------------- |
+| Definition | Data passed from parent to child | Data managed within a component  |
+| Mutability | Immutable (read-only)            | Mutable (can be changed)         |
+| Ownership  | Controlled by parent component   | Controlled by the same component |
+| Usage      | Used to pass data                | Used to store dynamic data       |
+| Example    | `<User name="Rang" />`           | `this.state = { count: 0 }`      |
+
+
+
+Question 2: Explain the concept of state in React and how it is used to manage component data.
+Answer:
+State is an object in React that stores dynamic data or information about a component.
+When the state changes, the component re-renders automatically to reflect the new data.
+
+Example:
+import React, { useState } from "react";
+function Counter() {
+  const [count, setCount] = useState(0); // useState hook
+  return (
+    <div>
+      <p>Count: {count}</p>
+      <button onClick={() => setCount(count + 1)}>Increment</button>
+    </div>
+  );
+}
+
+
+Here, count is part of the component’s state, and setCount() updates it.
+
+Question 3: Why is this.setState() used in class components, and how does it work?
+Answer:
+In class components, this.setState() is used to update the component’s state.
+It merges the new state with the existing state and re-renders the component.
+
+Example:
+
+class Counter extends React.Component {
+  constructor() {
+    super();
+    this.state = { count: 0 };
+  }
+  increment = () => {
+    this.setState({ count: this.state.count + 1 });
+  };
+  render() {
+    return (
+      <div>
+        <p>Count: {this.state.count}</p>
+        <button onClick={this.increment}>Increment</button>
+      </div>
+    );
+  }
+}
+
